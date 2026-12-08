@@ -20,19 +20,21 @@ export function Contact() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
+    const subject = `Portfolio message from ${form.name}`;
+    // Web3Forms when a key is set, else Formspree, else FormSubmit
+    const [url, payload] = CONTACT.web3formsKey
+      ? ['https://api.web3forms.com/submit', { ...form, access_key: CONTACT.web3formsKey, subject, from_name: 'Portfolio contact form', replyto: form.email }]
+      : CONTACT.formspree
+        ? [CONTACT.formspree, form]
+        : [CONTACT.formsubmit, { ...form, _subject: subject, _replyto: form.email, _template: 'table', _captcha: 'false' }];
     try {
-      const viaFormspree = Boolean(CONTACT.formspree);
-      const res = await fetch(viaFormspree ? CONTACT.formspree : CONTACT.formsubmit, {
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(
-          viaFormspree
-            ? form
-            : { ...form, _subject: `Portfolio message from ${form.name}`, _replyto: form.email, _template: 'table', _captcha: 'false' }
-        ),
+        body: JSON.stringify(payload),
       });
       const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-      if (!res.ok || (!viaFormspree && String(json.success) !== 'true')) throw new Error();
+      if (!res.ok || ('success' in json && String(json.success) !== 'true')) throw new Error();
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
     } catch {
@@ -141,8 +143,14 @@ export function Contact() {
                     </div>
                     {status === 'error' && (
                       <p className="text-sm text-rose-300">
-                        Something went wrong. Please try again or email me at{' '}
-                        <a href={`mailto:${CONTACT.email}`} className="underline">{CONTACT.email}</a>.
+                        Could not send right now.{' '}
+                        <a
+                          href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Portfolio message from ${form.name}`)}&body=${encodeURIComponent(form.message)}`}
+                          className="font-semibold underline"
+                        >
+                          Send it by email instead
+                        </a>
+                        , your message is already filled in.
                       </p>
                     )}
                     <button

@@ -32,6 +32,8 @@ export const CONTACT = {
   // Setting NEXT_PUBLIC_FORMSPREE_ID switches to Formspree instead.
   formspree: process.env.NEXT_PUBLIC_FORMSPREE_ID ? `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_ID}` : '',
   formsubmit: 'https://formsubmit.co/ajax/devgangurdevvvv@gmail.com',
+  // Web3Forms access key (web3forms.com, free). It is meant to be public, so it can live here.
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '',
 };
 
 /** Location shown on the site: the top (first) experience's city, else the fallback above. */
