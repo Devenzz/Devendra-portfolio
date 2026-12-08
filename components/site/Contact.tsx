@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { FiArrowUp, FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { CONTACT } from '@/lib/format';
 import { Reveal, SectionHeading, scrollToId } from './Effects';
 import { openJack } from './jack-bus';
@@ -47,6 +47,7 @@ export function Contact({ location }: { location: string }) {
     { icon: FaWhatsapp, label: 'WhatsApp', value: 'Chat on WhatsApp', href: CONTACT.whatsapp },
     { icon: FiLinkedin, label: 'LinkedIn', value: CONTACT.linkedinHandle, href: CONTACT.linkedin },
     { icon: FiGithub, label: 'GitHub', value: CONTACT.githubHandle, href: CONTACT.github },
+    { icon: FaInstagram, label: 'Instagram', value: CONTACT.instagramHandle, href: CONTACT.instagram },
     { icon: FiMapPin, label: 'Location', value: location, href: `https://www.google.com/maps/search/${encodeURIComponent(location)}` },
   ];
 
@@ -162,6 +163,7 @@ export function Footer({ location }: { location: string }) {
   const socials = [
     { icon: FiGithub, href: CONTACT.github, label: 'GitHub' },
     { icon: FiLinkedin, href: CONTACT.linkedin, label: 'LinkedIn' },
+    { icon: FaInstagram, href: CONTACT.instagram, label: 'Instagram' },
     { icon: FiMail, href: `mailto:${CONTACT.email}`, label: 'Email' },
   ];
   return (

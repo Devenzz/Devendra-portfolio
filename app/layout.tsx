@@ -63,7 +63,7 @@ const jsonLd = {
       address: { '@type': 'PostalAddress', addressLocality: 'Rajkot', addressCountry: 'IN' },
       email: 'mailto:devgangurdevvvv@gmail.com',
       knowsAbout: ['Business Analysis', 'AI Automation', 'Process Automation', 'Python', 'SQL', 'Power BI', 'Generative AI', 'Machine Learning', 'NL2SQL'],
-      sameAs: ['https://www.linkedin.com/in/devendra-gangurde-43620a262/', 'https://github.com/Devenzz'],
+      sameAs: ['https://www.linkedin.com/in/devendra-gangurde-43620a262/', 'https://github.com/Devenzz', 'https://www.instagram.com/x_devenz'],
     },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'Devendra Gangurde', publisher: { '@id': `${SITE_URL}/#person` } },
   ],

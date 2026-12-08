@@ -14,6 +14,7 @@ Contact:
 - Email: devgangurdevvvv@gmail.com
 - Phone / WhatsApp: +91 8975159127
 - Phone 2: +91 7397946200
+- Instagram: https://www.instagram.com/x_devenz (@x_devenz)
 - LinkedIn: https://www.linkedin.com/in/devendra-gangurde-43620a262/
 - GitHub: https://github.com/Devenzz
 - The portfolio also has a contact form in its Contact section, and a downloadable resume.

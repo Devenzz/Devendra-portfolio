@@ -22,6 +22,8 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/devendra-gangurde-43620a262/',
   linkedinHandle: 'devendra-gangurde',
   github: 'https://github.com/Devenzz',
+  instagram: 'https://www.instagram.com/x_devenz',
+  instagramHandle: '@x_devenz',
   githubHandle: 'Devenzz',
   whatsapp: 'https://wa.me/918975159127',
   location: 'Pune · Remote / On-site', // fallback when no experience has a location
