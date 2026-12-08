@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import { useState } from 'react';
-import { FiArrowUp, FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
+import { FiArrowUp, FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiPhone, FiSend } from 'react-icons/fi';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { CONTACT } from '@/lib/format';
 import { Reveal, SectionHeading, scrollToId } from './Effects';
@@ -12,7 +12,7 @@ import { NAV } from './Navbar';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-export function Contact({ location }: { location: string }) {
+export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<Status>('idle');
   const [copied, setCopied] = useState(false);
@@ -48,7 +48,6 @@ export function Contact({ location }: { location: string }) {
     { icon: FiLinkedin, label: 'LinkedIn', value: CONTACT.linkedinHandle, href: CONTACT.linkedin },
     { icon: FiGithub, label: 'GitHub', value: CONTACT.githubHandle, href: CONTACT.github },
     { icon: FaInstagram, label: 'Instagram', value: CONTACT.instagramHandle, href: CONTACT.instagram },
-    { icon: FiMapPin, label: 'Location', value: location, href: `https://www.google.com/maps/search/${encodeURIComponent(location)}` },
   ];
 
   const input =
@@ -159,7 +158,7 @@ export function Contact({ location }: { location: string }) {
   );
 }
 
-export function Footer({ location }: { location: string }) {
+export function Footer() {
   const socials = [
     { icon: FiGithub, href: CONTACT.github, label: 'GitHub' },
     { icon: FiLinkedin, href: CONTACT.linkedin, label: 'LinkedIn' },
@@ -175,9 +174,6 @@ export function Footer({ location }: { location: string }) {
               Devendra <span className="text-gradient">Gangurde</span>
             </p>
             <p className="mt-2 max-w-xs text-sm text-white/45">Business Analyst automating manual work with AI, and turning raw data into decisions.</p>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm text-white/60">
-              <FiMapPin /> {location}
-            </p>
           </div>
           <nav className="grid grid-cols-2 gap-2 text-sm">
             {NAV.map((n) => (

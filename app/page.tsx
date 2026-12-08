@@ -3,7 +3,6 @@ import Hero, { MobileStats } from '@/components/site/Hero';
 import { Activities, Certifications, CornerPreview, Education, Experience, Projects, Skills } from '@/components/site/Sections';
 import { Contact, Footer } from '@/components/site/Contact';
 import { getSiteContent } from '@/lib/server-content';
-import { currentLocation } from '@/lib/format';
 import { extraRepos, getGithubRepos } from '@/lib/github';
 
 export const revalidate = 60;
@@ -11,7 +10,6 @@ export const revalidate = 60;
 export default async function Home() {
   const [c, allRepos] = await Promise.all([getSiteContent(), getGithubRepos()]);
   const repos = extraRepos(allRepos, c.projects.map((p) => p.repoUrl));
-  const location = currentLocation(c.experiences);
   const stats = {
     companies: c.experiences.length,
     certifications: c.certifications.length,
@@ -26,7 +24,7 @@ export default async function Home() {
     <>
       <SiteChrome phrases={c.hero.typewriter} />
       <main className="relative z-[1]">
-        <Hero hero={c.hero} stats={stats} location={location} />
+        <Hero hero={c.hero} stats={stats} />
         <MobileStats stats={stats} />
         <Skills skills={c.skills} />
         <Activities activities={c.activities} />
@@ -35,9 +33,9 @@ export default async function Home() {
         <Education education={c.education} />
         <Certifications certifications={c.certifications} />
         <CornerPreview posts={posts} />
-        <Contact location={location} />
+        <Contact />
       </main>
-      <Footer location={location} />
+      <Footer />
     </>
   );
 }
