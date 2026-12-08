@@ -1,6 +1,6 @@
 import { buildSystemPrompt } from '@/lib/jack-knowledge';
 
-// Nova - the portfolio's AI assistant. Streams plain text from Groq; the key never reaches the browser.
+// BLOO - the portfolio's AI assistant. Streams plain text from Groq; the key never reaches the browser.
 export const maxDuration = 30;
 
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
@@ -36,7 +36,7 @@ const json = (status: number, body: object) => Response.json(body, { status });
 
 export async function POST(req: Request) {
   const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey) return json(500, { error: 'Nova is not configured yet.' });
+  if (!apiKey) return json(500, { error: 'BLOO is not configured yet.' });
 
   const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
   if (rateLimited(ip)) return json(429, { error: "You're asking a lot! Please wait a few minutes and try again." });
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
   }).catch(() => null);
 
   if (upstream?.status === 429) return json(429, { error: 'Lots of people are chatting with me right now - please try again in a minute.' });
-  if (!upstream?.ok || !upstream.body) return json(502, { error: 'Nova is having trouble right now. Please try again in a moment.' });
+  if (!upstream?.ok || !upstream.body) return json(502, { error: 'BLOO is having trouble right now. Please try again in a moment.' });
 
   // Relay only the answer text (not the model's reasoning) as a plain-text stream
   const reader = upstream.body.getReader();

@@ -1,5 +1,5 @@
 import { collection, doc, getDoc, getDocs, orderBy, query, writeBatch } from 'firebase/firestore';
-import { db } from './firebase';
+import { db, withTimeout } from './firebase';
 
 // "My Corner" posts. Photos live in Firestore itself (as compressed JPEG data URLs,
 // one doc per photo) rather than Firebase Storage, because Storage needs the paid
@@ -37,7 +37,7 @@ export async function savePostOrder(posts: Post[]) {
   if (!db) throw new Error('Firebase is not configured yet.');
   const batch = writeBatch(db);
   posts.forEach((p, i) => batch.update(doc(db!, POSTS, p.id), { order: i * 10 }));
-  await batch.commit();
+  await withTimeout(batch.commit());
 }
 
 // Photos are fetched lazily (feeds only need covers) and cached for the page's lifetime
@@ -75,7 +75,7 @@ export async function savePost(
   removedImageIds.forEach((imgId) => batch.delete(doc(db!, IMAGES, imgId)));
   const ref = id ? doc(db, POSTS, id) : doc(collection(db, POSTS));
   batch.set(ref, post);
-  await batch.commit();
+  await withTimeout(batch.commit());
   newImages.forEach((img) => imageCache.set(img.id, Promise.resolve(img.data)));
 }
 
@@ -84,5 +84,5 @@ export async function deletePost(post: Post) {
   const batch = writeBatch(db);
   post.imageIds.forEach((imgId) => batch.delete(doc(db!, IMAGES, imgId)));
   batch.delete(doc(db, POSTS, post.id));
-  await batch.commit();
+  await withTimeout(batch.commit());
 }

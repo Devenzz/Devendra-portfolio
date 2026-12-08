@@ -11,7 +11,7 @@ import { NAV } from './Navbar';
 
 type Item = { label: string; hint: string; icon: React.ReactNode; run: () => void };
 
-/** Ctrl/Cmd+K quick menu: jump to sections, copy email, download resume, or ask Nova anything typed. */
+/** Ctrl/Cmd+K quick menu: jump to sections, copy email, download resume, or ask BLOO anything typed. */
 export default function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   const router = useRouter();
   const [q, setQ] = useState('');
@@ -61,7 +61,7 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
     const f = q.trim().toLowerCase();
     const matches = f ? all.filter((i) => i.label.toLowerCase().includes(f)) : all;
     const ask: Item = {
-      label: f ? `Ask Nova: "${q.trim()}"` : 'Ask Nova, the AI assistant',
+      label: f ? `Ask BLOO: "${q.trim()}"` : 'Ask BLOO, the AI assistant',
       hint: 'AI',
       icon: <FiMessageCircle />,
       run: close(() => openJack(q.trim() || undefined)),
@@ -99,7 +99,7 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
                   if (e.key === 'ArrowUp') (e.preventDefault(), setSel((s) => Math.max(0, s - 1)));
                   if (e.key === 'Enter') items[sel]?.run();
                 }}
-                placeholder="Jump to a section or ask Nova anything..."
+                placeholder="Jump to a section or ask BLOO anything..."
                 className="h-14 flex-1 bg-transparent text-white outline-none placeholder:text-white/35"
               />
               <kbd className="rounded border border-white/15 px-1.5 text-[10px] text-white/40">ESC</kbd>

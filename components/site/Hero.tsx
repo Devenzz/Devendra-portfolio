@@ -99,7 +99,7 @@ export default function Hero({
             {hero.summary}
           </motion.p>
 
-          {/* Ask Nova inline */}
+          {/* Ask BLOO inline */}
           <motion.form
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

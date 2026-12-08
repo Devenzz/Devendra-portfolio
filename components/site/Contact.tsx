@@ -97,7 +97,7 @@ export function Contact() {
                 onClick={() => openJack('How can I contact Devendra, and what is he looking for?')}
                 className="w-full rounded-2xl border border-dashed border-white/15 p-4 text-sm text-white/60 transition hover:border-violet-300/40 hover:text-white"
               >
-                Not sure what to ask? Let Nova, my AI assistant, help.
+                Not sure what to ask? Let BLOO, my AI assistant, help.
               </button>
             </div>
           </Reveal>

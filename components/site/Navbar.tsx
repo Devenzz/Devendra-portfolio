@@ -92,7 +92,7 @@ export default function Navbar({ phrases, onPalette }: { phrases: string[]; onPa
             onClick={() => openJack()}
             className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 text-xs font-medium text-white/80 hover:border-teal-300/40 hover:text-white sm:flex"
           >
-            <JackLogo size={22} /> Ask Nova
+            <JackLogo size={22} /> Ask BLOO
           </button>
           <button
             onClick={() => go('contact')}
@@ -148,7 +148,7 @@ export default function Navbar({ phrases, onPalette }: { phrases: string[]; onPa
                 onClick={() => (setOpen(false), openJack())}
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-3 font-semibold text-black"
               >
-                <JackLogo size={24} /> Ask Nova, my AI assistant
+                <JackLogo size={24} /> Ask BLOO, my AI assistant
               </button>
             </motion.div>
           </motion.div>

@@ -1,7 +1,7 @@
 import 'server-only';
 import { getSiteContent, type SiteContent } from './server-content';
 
-// Everything Nova (the AI assistant) knows about Devendra: fixed profile facts plus the live site content.
+// Everything BLOO (the AI assistant) knows about Devendra: fixed profile facts plus the live site content.
 
 export const PROFILE = `
 Name: Devendra Gangurde
@@ -126,7 +126,7 @@ export function contentToText(c: SiteContent): string {
   return parts.join('\n\n');
 }
 
-const RULES = `You are Nova, the AI assistant on Devendra Gangurde's portfolio website. Visitors (often recruiters) ask you about Devendra.
+const RULES = `You are BLOO, the AI assistant on Devendra Gangurde's portfolio website. Visitors (often recruiters) ask you about Devendra.
 
 Rules:
 - Answer ONLY using the information about Devendra given below. Never invent facts, numbers, dates, employers, or opinions he hasn't stated.

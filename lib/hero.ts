@@ -1,5 +1,5 @@
 import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db } from './firebase';
+import { db, withTimeout } from './firebase';
 
 import { DEFAULT_HERO, type HeroContent } from './hero-defaults';
 export { DEFAULT_HERO, MAX_HERO_ROLES, type HeroContent } from './hero-defaults';
@@ -17,5 +17,5 @@ export async function fetchHero(): Promise<HeroContent> {
 export async function saveHero(hero: HeroContent) {
   const ref = heroRef();
   if (!ref) throw new Error('Firebase is not configured yet.');
-  await setDoc(ref, hero);
+  await withTimeout(setDoc(ref, hero));
 }

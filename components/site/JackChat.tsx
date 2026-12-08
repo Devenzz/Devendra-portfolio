@@ -134,7 +134,7 @@ export default function JackChat() {
     [busy, say],
   );
 
-  // Other parts of the page open Nova (optionally with a question)
+  // Other parts of the page open BLOO (optionally with a question)
   useEffect(() => {
     const onOpen = (e: Event) => {
       setOpen(true);
@@ -191,13 +191,13 @@ export default function JackChat() {
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setOpen(true)}
-            aria-label="Chat with Nova, Devendra's AI assistant"
+            aria-label="Chat with BLOO, Devendra's AI assistant"
             className="fixed bottom-5 right-5 z-[60] flex items-center gap-2 rounded-full border border-white/10 bg-neutral-950/80 p-1.5 pr-4 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl md:bottom-6 md:right-6"
             style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))' }}
           >
             <JackLogo size={40} />
             <span className="text-left">
-              <span className="block text-sm font-semibold text-white">Ask Nova</span>
+              <span className="block text-sm font-semibold text-white">Ask BLOO</span>
               <span className="block text-[10px] text-white/50">AI about Devendra</span>
             </span>
           </motion.button>
@@ -213,7 +213,7 @@ export default function JackChat() {
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
             className="fixed inset-0 z-[85] flex flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(680px,calc(100dvh-3rem))] sm:w-[420px] sm:rounded-3xl sm:shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
             role="dialog"
-            aria-label="Chat with Nova"
+            aria-label="Chat with BLOO"
           >
             {/* Header */}
             <div className="flex items-center gap-2 border-b border-neutral-100 px-3 py-2.5" style={{ paddingTop: 'max(0.625rem, env(safe-area-inset-top))' }}>
@@ -223,7 +223,7 @@ export default function JackChat() {
               <div className="flex flex-1 items-center justify-center gap-2.5">
                 <JackLogo size={26} active={busy} />
                 <div>
-                  <p className="font-semibold leading-tight text-neutral-900">Nova</p>
+                  <p className="font-semibold leading-tight text-neutral-900">BLOO</p>
                   <p className="text-[11px] text-neutral-500">{busy ? 'Thinking...' : "Devendra's AI assistant"}</p>
                 </div>
               </div>
@@ -335,7 +335,7 @@ export default function JackChat() {
                     }
                   }}
                   placeholder={listening ? 'Listening...' : 'Ask about Devendra…'}
-                  aria-label="Message Nova"
+                  aria-label="Message BLOO"
                   maxLength={1000}
                   className="max-h-40 flex-1 resize-none bg-transparent py-2 text-[15px] text-neutral-900 outline-none placeholder:text-neutral-400"
                 />
@@ -370,7 +370,7 @@ export default function JackChat() {
                 )}
               </form>
               <p className="mt-2 text-center text-[10px] text-neutral-400">
-                {thinking ? 'Nova is reading Devendra’s profile…' : 'Nova can make mistakes. Check important details with Devendra.'}
+                {thinking ? 'BLOO is reading Devendra’s profile…' : 'BLOO can make mistakes. Check important details with Devendra.'}
               </p>
             </div>
           </motion.div>
