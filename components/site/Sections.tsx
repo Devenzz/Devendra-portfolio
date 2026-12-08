@@ -3,7 +3,9 @@
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { FiArrowUpRight, FiAward, FiExternalLink, FiGithub, FiX } from 'react-icons/fi';
+import { FiArrowUpRight, FiAward, FiExternalLink, FiGithub, FiStar, FiX } from 'react-icons/fi';
+import type { GithubRepo } from '@/lib/github';
+import { GITHUB_USER } from '@/lib/github';
 import type { ActivityDoc, CertificationDoc, EducationDoc, ExperienceDoc, LogoFit, ProjectDoc, SkillDoc } from '@/lib/types';
 import type { IconType } from 'react-icons';
 import { getIcon } from '@/lib/icons';
@@ -159,6 +161,9 @@ function ProjectCard({ p, i, total }: { p: WithId<ProjectDoc>; i: number; total:
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-teal-300">
               <Icon size={16} />
             </span>
+            <span className="ml-auto rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-200">
+              Featured
+            </span>
           </div>
           <h3 className="text-2xl font-semibold leading-tight text-white md:text-3xl">{p.title}</h3>
           <p className="mt-3 line-clamp-5 text-sm leading-relaxed text-white/60 md:text-[15px]">{p.description}</p>
@@ -212,7 +217,143 @@ function ProjectCard({ p, i, total }: { p: WithId<ProjectDoc>; i: number; total:
   );
 }
 
-export function Projects({ projects }: { projects: WithId<ProjectDoc>[] }) {
+const LANG_COLORS: Record<string, string> = {
+  Python: '#3572A5',
+  'Jupyter Notebook': '#DA5B0B',
+  TypeScript: '#3178c6',
+  JavaScript: '#f1e05a',
+  HTML: '#e34c26',
+  CSS: '#563d7c',
+  SQL: '#e38c00',
+};
+
+function RepoCard({ r, i }: { r: GithubRepo; i: number }) {
+  const [pos, setPos] = useState({ x: 50, y: 50 });
+  const color = LANG_COLORS[r.language] ?? '#2dd4bf';
+  const live = toExternalUrl(r.homepage);
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.5, delay: (i % 3) * 0.06 }}
+      onMouseMove={(e) => {
+        const b = e.currentTarget.getBoundingClientRect();
+        setPos({ x: ((e.clientX - b.left) / b.width) * 100, y: ((e.clientY - b.top) / b.height) * 100 });
+      }}
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/80 p-6 transition-colors hover:border-white/25"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background: `radial-gradient(420px circle at ${pos.x}% ${pos.y}%, ${color}22, transparent 60%)` }}
+      />
+      <div className="relative flex items-center justify-between gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80">
+          <FiGithub size={18} />
+        </span>
+        <span className="flex items-center gap-3 text-xs text-white/50">
+          {r.stars > 0 && (
+            <span className="inline-flex items-center gap-1">
+              <FiStar size={12} /> {r.stars}
+            </span>
+          )}
+          {r.language && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} /> {r.language}
+            </span>
+          )}
+        </span>
+      </div>
+      <h3 className="relative mt-5 text-lg font-semibold leading-snug text-white">{r.title}</h3>
+      <p className="relative mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-white/55">
+        {r.description || `Source code for ${r.title}, on GitHub.`}
+      </p>
+      {r.topics.length > 0 && (
+        <div className="relative mt-4 flex flex-wrap gap-1.5">
+          {r.topics.slice(0, 4).map((t) => (
+            <span key={t} className="rounded-full bg-white/[0.04] px-2 py-0.5 text-[11px] text-white/60">
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="relative mt-5 flex items-center gap-2">
+        <a
+          href={r.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white transition hover:border-white/40 hover:bg-white/5"
+        >
+          <FiGithub size={13} /> Code
+        </a>
+        {live && (
+          <a
+            href={live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black transition hover:bg-teal-200"
+          >
+            Live <FiExternalLink size={12} />
+          </a>
+        )}
+        <FiArrowUpRight className="ml-auto text-white/25 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/70" />
+      </div>
+    </motion.article>
+  );
+}
+
+function RepoGrid({ repos }: { repos: GithubRepo[] }) {
+  const langs = ['All', ...Array.from(new Set(repos.map((r) => r.language).filter(Boolean)))];
+  const [lang, setLang] = useState('All');
+  const shown = lang === 'All' ? repos : repos.filter((r) => r.language === lang);
+  return (
+    <div className="mt-16 md:mt-24">
+      <Reveal className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-teal-300">Open source</p>
+          <h3 className="mt-2 text-3xl font-semibold text-white md:text-4xl">More projects on GitHub</h3>
+          <p className="mt-2 text-sm text-white/50">{repos.length} public repositories, updated automatically.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {langs.map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => setLang(l)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                lang === l ? 'bg-white text-black' : 'border border-white/10 text-white/65 hover:border-white/30 hover:text-white'
+              }`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+      </Reveal>
+      <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {shown.map((r, i) => (
+            <RepoCard key={r.name} r={r} i={i} />
+          ))}
+        </AnimatePresence>
+      </motion.div>
+      <div className="mt-10 flex justify-center">
+        <a
+          href={`https://github.com/${GITHUB_USER}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white transition hover:border-white/40 hover:bg-white/5"
+        >
+          <FiGithub /> View all on GitHub <FiArrowUpRight />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export function Projects({ projects, repos = [] }: { projects: WithId<ProjectDoc>[]; repos?: GithubRepo[] }) {
   return (
     <Shell id="projects">
       <SectionHeading eyebrow="Selected work" title="Projects" caption="built with purpose" />
@@ -221,6 +362,7 @@ export function Projects({ projects }: { projects: WithId<ProjectDoc>[] }) {
           <ProjectCard key={p.id} p={p} i={i} total={projects.length} />
         ))}
       </div>
+      {repos.length > 0 && <RepoGrid repos={repos} />}
     </Shell>
   );
 }

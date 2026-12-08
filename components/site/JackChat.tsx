@@ -13,10 +13,10 @@ const STARTERS = [
   'What has he automated with AI?',
   'Tell me about the NL2SQL project',
   'Why should we hire Devendra as a Business Analyst?',
-  'देवेंद्र सध्या काय काम करतो?',
+  'Which tools and skills does he use?',
   'How do I contact him?',
 ];
-const FOLLOW_UPS = ['What tools does he use daily?', 'Which certifications does he have?', 'Tell me about his education', 'What does he do in RFQ and NPD work?'];
+const FOLLOW_UPS = ['What tools does he use daily?', 'Which certifications does he have?', 'Tell me about his education', 'Tell me about his GitHub projects'];
 
 const VOICE_LANGS = [
   { code: 'en-IN', label: 'EN' },
@@ -192,14 +192,10 @@ export default function JackChat() {
             whileTap={{ scale: 0.95 }}
             onClick={() => setOpen(true)}
             aria-label="Chat with BLOO, Devendra's AI assistant"
-            className="fixed bottom-5 right-5 z-[60] flex items-center gap-2 rounded-full border border-white/10 bg-neutral-950/80 p-1.5 pr-4 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl md:bottom-6 md:right-6"
+            className="fixed bottom-5 right-5 z-[60] flex items-center rounded-full border border-white/10 bg-neutral-950/80 p-1.5 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl md:bottom-6 md:right-6"
             style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))' }}
           >
-            <JackLogo size={40} />
-            <span className="text-left">
-              <span className="block text-sm font-semibold text-white">Ask BLOO</span>
-              <span className="block text-[10px] text-white/50">AI about Devendra</span>
-            </span>
+            <JackLogo size={44} />
           </motion.button>
         )}
       </AnimatePresence>
@@ -247,7 +243,7 @@ export default function JackChat() {
                   <JackLogo size={64} />
                   <h3 className="mt-4 text-xl font-semibold text-neutral-900">How can I help you today?</h3>
                   <p className="mt-1 max-w-[280px] text-sm text-neutral-500">
-                    Ask me anything about Devendra: skills, projects, experience, or how to reach him. English, मराठी or हिंदी.
+                    Ask me anything about Devendra: skills, projects, experience, or how to reach him.
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-2">
                     {STARTERS.map((s) => (

@@ -3,16 +3,18 @@ import Hero, { MobileStats } from '@/components/site/Hero';
 import { Activities, Certifications, CornerPreview, Education, Experience, Projects, Skills } from '@/components/site/Sections';
 import { Contact, Footer } from '@/components/site/Contact';
 import { getSiteContent } from '@/lib/server-content';
+import { extraRepos, getGithubRepos } from '@/lib/github';
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const c = await getSiteContent();
+  const [c, allRepos] = await Promise.all([getSiteContent(), getGithubRepos()]);
+  const repos = extraRepos(allRepos, c.projects.map((p) => p.repoUrl));
   const stats = {
     companies: c.experiences.length,
     certifications: c.certifications.length,
     skills: c.skills.length,
-    projects: c.projects.length,
+    projects: c.projects.length + repos.length,
     degrees: c.education.length,
   };
   // Post bodies aren't needed on the homepage; keep the payload small
@@ -26,7 +28,7 @@ export default async function Home() {
         <MobileStats stats={stats} />
         <Skills skills={c.skills} />
         <Activities activities={c.activities} />
-        <Projects projects={c.projects} />
+        <Projects projects={c.projects} repos={repos} />
         <Experience experiences={c.experiences} />
         <Education education={c.education} />
         <Certifications certifications={c.certifications} />

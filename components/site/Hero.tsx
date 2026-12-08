@@ -12,10 +12,10 @@ import JackLogo from '@/components/JackLogo';
 export type Stats = { companies: number; certifications: number; skills: number; projects: number; degrees: number };
 
 const SUGGESTIONS = [
-  'What does Devendra automate at RGK Group?',
+  'What has Devendra automated with AI?',
   'Tell me about his NL2SQL project',
   'Is Devendra a good fit for a Business Analyst role?',
-  'देवेंद्रबद्दल मराठीत सांग',
+  'Which tools and skills does Devendra use?',
   'How can I contact Devendra?',
 ];
 
@@ -122,7 +122,7 @@ export default function Hero({
                 className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-white/40 md:text-base"
               />
               <button type="submit" className="flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-black transition hover:bg-teal-200">
-                Ask AI <FiSend size={14} />
+                Ask BLOO <FiSend size={14} />
               </button>
             </div>
           </motion.form>
@@ -209,23 +209,29 @@ export default function Hero({
 
 function StatsRow({ stats }: { stats: Stats }) {
   const items = [
-    { n: stats.degrees, s: '', label: 'Degrees', sub: 'MCA (GenAI) & BCA' },
-    { n: stats.companies, s: '', label: 'Company', sub: 'Manufacturing, reporting to MD' },
-    { n: stats.projects, s: '+', label: 'Projects shipped', sub: 'AI, BI & automation' },
-    { n: stats.certifications, s: '', label: 'Certifications', sub: 'Industry-recognised' },
-    { n: stats.skills, s: '+', label: 'Core skills', sub: 'Tools & technologies' },
+    { n: stats.degrees, s: '', label: 'Degrees', sub: 'MCA (GenAI) & BCA', to: 'education' },
+    { n: stats.companies, s: '', label: 'Experience', sub: 'Click to see companies', to: 'experience' },
+    { n: stats.projects, s: '+', label: 'Projects shipped', sub: 'AI, BI & automation', to: 'projects' },
+    { n: stats.certifications, s: '', label: 'Certifications', sub: 'Industry-recognised', to: 'certifications' },
+    { n: stats.skills, s: '+', label: 'Core skills', sub: 'Tools & technologies', to: 'skills' },
   ];
   return (
     <div className="absolute inset-x-0 bottom-6 hidden px-8 xl:block">
       <div className="glass mx-auto grid max-w-5xl grid-cols-5 divide-x divide-white/10 rounded-2xl py-4">
         {items.map((it) => (
-          <div key={it.label} className="px-5 text-center">
-            <p className="text-3xl font-bold text-white">
+          <button
+            key={it.label}
+            type="button"
+            onClick={() => scrollToId(it.to)}
+            className="group px-5 text-center transition hover:bg-white/[0.03]"
+            aria-label={`${it.label}: go to section`}
+          >
+            <p className="text-3xl font-bold text-white transition group-hover:text-teal-200">
               <CountUp to={it.n} suffix={it.s} />
             </p>
             <p className="text-xs font-medium text-white/70">{it.label}</p>
             <p className="text-[10px] text-white/35">{it.sub}</p>
-          </div>
+          </button>
         ))}
       </div>
     </div>
@@ -234,20 +240,20 @@ function StatsRow({ stats }: { stats: Stats }) {
 
 export function MobileStats({ stats }: { stats: Stats }) {
   const items = [
-    { n: stats.degrees, s: '', label: 'Degrees' },
-    { n: stats.companies, s: '', label: 'Companies' },
-    { n: stats.projects, s: '+', label: 'Projects' },
-    { n: stats.certifications, s: '', label: 'Certifications' },
+    { n: stats.degrees, s: '', label: 'Degrees', to: 'education' },
+    { n: stats.companies, s: '', label: 'Experience', to: 'experience' },
+    { n: stats.projects, s: '+', label: 'Projects', to: 'projects' },
+    { n: stats.certifications, s: '', label: 'Certifications', to: 'certifications' },
   ];
   return (
     <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 pb-8 md:grid-cols-4 md:px-8 xl:hidden">
       {items.map((it) => (
-        <div key={it.label} className="glass rounded-2xl p-4 text-center">
+        <button key={it.label} type="button" onClick={() => scrollToId(it.to)} className="glass rounded-2xl p-4 text-center transition active:scale-95">
           <p className="text-3xl font-bold text-white">
             <CountUp to={it.n} suffix={it.s} />
           </p>
           <p className="text-xs text-white/55">{it.label}</p>
-        </div>
+        </button>
       ))}
     </div>
   );
