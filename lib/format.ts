@@ -17,15 +17,27 @@ export const CONTACT = {
   email: 'devgangurdevvvv@gmail.com',
   phone: '+918975159127',
   phoneDisplay: '+91 89751 59127',
+  phone2: '+917397946200',
+  phone2Display: '+91 73979 46200',
   linkedin: 'https://www.linkedin.com/in/devendra-gangurde-43620a262/',
   linkedinHandle: 'devendra-gangurde',
   github: 'https://github.com/Devenzz',
   githubHandle: 'Devenzz',
   whatsapp: 'https://wa.me/918975159127',
-  location: 'Rajkot, India',
+  location: 'Pune · Remote / On-site', // fallback when no experience has a location
   // Contact form: create a free form at formspree.io and set NEXT_PUBLIC_FORMSPREE_ID. Without it the form opens the visitor's email app.
   formspree: process.env.NEXT_PUBLIC_FORMSPREE_ID ? `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_ID}` : '',
 };
+
+/** Location shown on the site: the top (first) experience's city, else the fallback above. */
+export function currentLocation(experiences: { company?: string; location?: string }[]): string {
+  const top = experiences[0];
+  if (!top) return CONTACT.location;
+  if (top.location?.trim()) return top.location.trim();
+  // Older entries keep the city inside the company name, like "RGK Group of Industries - Rajkot · ..."
+  const m = top.company?.match(/\s[-–]\s*([^·|,]+)/);
+  return m ? m[1].trim() : CONTACT.location;
+}
 
 /** Brand colours like #150458 vanish on a dark page; lift very dark ones so icons stay visible. */
 export const readableColor = (hex: string) => {

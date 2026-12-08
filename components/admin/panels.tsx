@@ -143,6 +143,9 @@ export const ExperiencePanel: React.FC = () => (
         <Field label="Company">
           <TextInput value={draft.company} onChange={(v) => setDraft((p) => ({ ...p, company: v }))} />
         </Field>
+        <Field label="Location">
+          <TextInput value={draft.location ?? ''} onChange={(v) => setDraft((p) => ({ ...p, location: v }))} placeholder="e.g. Rajkot, Gujarat (the top experience's location shows on the site)" />
+        </Field>
         <Field label="Period">
           <TextInput value={draft.period} onChange={(v) => setDraft((p) => ({ ...p, period: v }))} placeholder="e.g. Jan 2026 - Mar 2026" />
         </Field>

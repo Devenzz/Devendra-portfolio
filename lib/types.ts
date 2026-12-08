@@ -32,6 +32,7 @@ export interface ExperienceDoc {
   id?: string;
   title: string;
   company: string;
+  location?: string; // city of this job, e.g. 'Rajkot, Gujarat'. The top experience's location is shown on the site
   period: string;
   description: string;
   iconName: string;

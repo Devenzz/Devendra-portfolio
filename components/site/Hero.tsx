@@ -39,9 +39,11 @@ function SplitWord({ text, className, offset = 0 }: { text: string; className?: 
 export default function Hero({
   hero,
   stats,
+  location,
 }: {
   hero: HeroContent;
   stats: Stats;
+  location: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -81,7 +83,7 @@ export default function Hero({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            {hero.eyebrow || 'Data Analyst'} · Open to opportunities
+            {hero.eyebrow || 'Data Analyst'} · {location} · Open to opportunities
           </motion.div>
 
           <h1 className="text-[clamp(3.2rem,9vw,7.5rem)] font-bold leading-[0.95] tracking-tight">

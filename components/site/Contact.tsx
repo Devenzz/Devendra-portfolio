@@ -12,7 +12,7 @@ import { NAV } from './Navbar';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-export function Contact() {
+export function Contact({ location }: { location: string }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<Status>('idle');
   const [copied, setCopied] = useState(false);
@@ -43,9 +43,11 @@ export function Contact() {
   const channels = [
     { icon: FiMail, label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
     { icon: FiPhone, label: 'Phone', value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phone}` },
+    { icon: FiPhone, label: 'Phone 2', value: CONTACT.phone2Display, href: `tel:${CONTACT.phone2}` },
     { icon: FaWhatsapp, label: 'WhatsApp', value: 'Chat on WhatsApp', href: CONTACT.whatsapp },
     { icon: FiLinkedin, label: 'LinkedIn', value: CONTACT.linkedinHandle, href: CONTACT.linkedin },
     { icon: FiGithub, label: 'GitHub', value: CONTACT.githubHandle, href: CONTACT.github },
+    { icon: FiMapPin, label: 'Location', value: location, href: `https://www.google.com/maps/search/${encodeURIComponent(location)}` },
   ];
 
   const input =
@@ -156,7 +158,7 @@ export function Contact() {
   );
 }
 
-export function Footer() {
+export function Footer({ location }: { location: string }) {
   const socials = [
     { icon: FiGithub, href: CONTACT.github, label: 'GitHub' },
     { icon: FiLinkedin, href: CONTACT.linkedin, label: 'LinkedIn' },
@@ -172,7 +174,7 @@ export function Footer() {
             </p>
             <p className="mt-2 max-w-xs text-sm text-white/45">Business Analyst automating manual work with AI, and turning raw data into decisions.</p>
             <p className="mt-4 inline-flex items-center gap-2 text-sm text-white/60">
-              <FiMapPin /> {CONTACT.location}
+              <FiMapPin /> {location}
             </p>
           </div>
           <nav className="grid grid-cols-2 gap-2 text-sm">
