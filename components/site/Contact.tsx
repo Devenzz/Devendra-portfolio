@@ -20,19 +20,19 @@ export function Contact() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    if (!CONTACT.formspree) {
-      const body = encodeURIComponent(`${form.message}\n\n${form.name} (${form.email})`);
-      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Portfolio enquiry from ${form.name}`)}&body=${body}`;
-      setStatus('idle');
-      return;
-    }
     try {
-      const res = await fetch(CONTACT.formspree, {
+      const viaFormspree = Boolean(CONTACT.formspree);
+      const res = await fetch(viaFormspree ? CONTACT.formspree : CONTACT.formsubmit, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(
+          viaFormspree
+            ? form
+            : { ...form, _subject: `Portfolio message from ${form.name}`, _replyto: form.email, _template: 'table', _captcha: 'false' }
+        ),
       });
-      if (!res.ok) throw new Error();
+      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || (!viaFormspree && String(json.success) !== 'true')) throw new Error();
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
     } catch {
@@ -139,7 +139,12 @@ export function Contact() {
                       <textarea id="message" required rows={7} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${input} resize-none`} />
                       <label htmlFor="message" className={label}>Message</label>
                     </div>
-                    {status === 'error' && <p className="text-sm text-rose-300">Something went wrong. Please try again or email me directly.</p>}
+                    {status === 'error' && (
+                      <p className="text-sm text-rose-300">
+                        Something went wrong. Please try again or email me at{' '}
+                        <a href={`mailto:${CONTACT.email}`} className="underline">{CONTACT.email}</a>.
+                      </p>
+                    )}
                     <button
                       disabled={status === 'sending'}
                       className="group flex w-full items-center justify-center gap-2 rounded-xl bg-teal-300 py-3.5 font-semibold text-black transition hover:shadow-[0_0_40px_rgba(45,212,191,0.4)] disabled:opacity-60"

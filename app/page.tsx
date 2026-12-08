@@ -3,6 +3,7 @@ import Hero, { MobileStats } from '@/components/site/Hero';
 import { Activities, Certifications, CornerPreview, Education, Experience, Projects, Skills } from '@/components/site/Sections';
 import { Contact, Footer } from '@/components/site/Contact';
 import { getSiteContent } from '@/lib/server-content';
+import { InsightsPreview } from '@/components/site/Insights';
 import { extraRepos, getGithubRepos } from '@/lib/github';
 
 export const revalidate = 60;
@@ -32,6 +33,7 @@ export default async function Home() {
         <Experience experiences={c.experiences} />
         <Education education={c.education} />
         <Certifications certifications={c.certifications} />
+        <InsightsPreview insights={c.insights} />
         <CornerPreview posts={posts} />
         <Contact />
       </main>

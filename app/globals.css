@@ -86,3 +86,18 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* Insights articles */
+.article-md { color: rgb(255 255 255 / .72); font-size: 1.0625rem; line-height: 1.8; }
+.article-md > * + * { margin-top: 1.1rem; }
+.article-md h2 { margin-top: 2.4rem; font-size: 1.5rem; font-weight: 600; line-height: 1.3; color: #fff; }
+.article-md h3 { margin-top: 1.8rem; font-size: 1.2rem; font-weight: 600; color: #fff; }
+.article-md ul, .article-md ol { padding-left: 1.3rem; list-style: disc; }
+.article-md ol { list-style: decimal; }
+.article-md li { margin: .35rem 0; }
+.article-md li::marker { color: #5eead4; }
+.article-md strong { color: #fff; font-weight: 600; }
+.article-md em { color: rgb(255 255 255 / .85); }
+.article-md a { color: #5eead4; text-decoration: underline; text-underline-offset: 3px; }
+.article-md code { border-radius: .35rem; background: rgb(255 255 255 / .08); padding: .1rem .35rem; font-size: .9em; color: #99f6e4; }
+.article-md blockquote { border-left: 3px solid #5eead4; padding-left: 1rem; color: rgb(255 255 255 / .6); font-style: italic; }

@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import '@fontsource/mukta/devanagari-400.css';
 import '@fontsource/mukta/devanagari-600.css';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL } from '@/lib/format';
 
 const poppins = localFont({
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     'Devendra Gangurde RGK Group', 'Devendra Gangurde Nashik', 'AI process automation', 'NL2SQL', 'Devenzz',
   ],
   alternates: { canonical: '/' },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
   manifest: '/manifest.webmanifest',
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon.png' }], apple: '/icon.png' },
@@ -75,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh overflow-x-clip">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
+        <Analytics />
       </body>
     </html>
   );

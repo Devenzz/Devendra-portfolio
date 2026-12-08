@@ -1,8 +1,9 @@
 import 'server-only';
-import type { ActivityDoc, CertificationDoc, EducationDoc, ExperienceDoc, ProjectDoc, SkillDoc } from './types';
+import type { ActivityDoc, CertificationDoc, EducationDoc, ExperienceDoc, InsightDoc, ProjectDoc, SkillDoc } from './types';
+import type { Insight } from './insights';
 
 import { DEFAULT_HERO, type HeroContent } from './hero-defaults';
-import { seedActivities, seedCertifications, seedEducation, seedExperiences, seedProjects, seedSkills } from './seedData';
+import { seedActivities, seedCertifications, seedEducation, seedExperiences, seedInsights, seedProjects, seedSkills } from './seedData';
 
 // Server-side reads of the public Firestore content through the REST API (no Firebase SDK in the
 // page bundle). Pages are rendered on the server and refreshed every REVALIDATE seconds, so admin
@@ -86,6 +87,7 @@ export interface SiteContent {
   certifications: (CertificationDoc & { id: string })[];
   activities: (ActivityDoc & { id: string })[];
   posts: Post[];
+  insights: Insight[];
 }
 
 async function fetchHeroDoc(): Promise<HeroContent> {
@@ -127,7 +129,7 @@ function withImageUrls<T extends { id: string }>(collection: string, items: T[])
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
-  const [hero, skills, projects, experiences, education, certifications, activities, posts] = await Promise.all([
+  const [hero, skills, projects, experiences, education, certifications, activities, posts, insights] = await Promise.all([
     fetchHeroDoc(),
     fetchCollection<SkillDoc>('skills'),
     fetchCollection<ProjectDoc>('projects'),
@@ -136,6 +138,7 @@ export async function getSiteContent(): Promise<SiteContent> {
     fetchCollection<CertificationDoc>('certifications'),
     fetchCollection<ActivityDoc>('activities'),
     fetchCollection<PostDoc>('posts'),
+    fetchCollection<InsightDoc>('insights'),
   ]);
   return {
     hero,
@@ -147,9 +150,15 @@ export async function getSiteContent(): Promise<SiteContent> {
     // An empty activities list is a deliberate choice in the admin, so only fall back when Firebase is off
     activities: withImageUrls('activities', (activities ?? (firebaseConfigured() ? [] : seedActivities)).sort(byOrder)),
     posts: (posts ?? []).map((p) => ({ ...p, imageIds: p.imageIds ?? [] })).sort(comparePosts),
+    insights: withImageUrls('insights', orSeed(insights, seedInsights)).map((i) => ({ ...i, tags: i.tags ?? [] })),
   };
 }
 
 export async function getPosts(): Promise<Post[]> {
   return ((await fetchCollection<PostDoc>('posts')) ?? []).map((p) => ({ ...p, imageIds: p.imageIds ?? [] })).sort(comparePosts);
+}
+
+export async function getInsights(): Promise<Insight[]> {
+  const live = await fetchCollection<InsightDoc>('insights');
+  return withImageUrls('insights', orSeed(live, seedInsights)).map((i) => ({ ...i, tags: i.tags ?? [] }));
 }

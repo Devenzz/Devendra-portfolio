@@ -1,10 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import CollectionPanel from './CollectionPanel';
 import { Field, TextInput, TextAreaInput, NumberInput, IconSelect, ColorInput, StringListField, PairListField, LogoInput, CoverInput, CertificateInput, SideImageInput } from './fields';
 import { getIcon } from '@/lib/icons';
-import { SkillDoc, ProjectDoc, ExperienceDoc, EducationDoc, CertificationDoc, ActivityDoc, LogoFit } from '@/lib/types';
+import { SkillDoc, ProjectDoc, ExperienceDoc, EducationDoc, CertificationDoc, ActivityDoc, InsightDoc, LogoFit } from '@/lib/types';
+import { fetchAll, seedItem } from '@/lib/content';
+import { seedInsights } from '@/lib/seedData';
 
 // List-row thumbnail: the uploaded logo when there is one, otherwise the chosen icon
 const SummaryIcon: React.FC<{ logo?: string; logoFit?: LogoFit; iconName: string }> = ({ logo, logoFit, iconName }) => {
@@ -368,3 +370,91 @@ export const ActivitiesPanel: React.FC = () => (
     }}
   />
 );
+
+// Insights (blog). Until the first article is saved the site shows three starter articles;
+// "Add starter articles" copies them here so they can be edited or deleted like any other.
+export const InsightsPanel: React.FC = () => {
+  const [count, setCount] = useState<number | null>(null);
+  const [version, setVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    fetchAll<InsightDoc>('insights')
+      .then((d) => setCount(d.length))
+      .catch(() => setCount(null));
+  }, [version]);
+
+  const addStarters = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      for (const { id, ...rest } of seedInsights) await seedItem('insights', id, rest);
+      setVersion((v) => v + 1);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not add the starter articles.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const today = new Date().toISOString().slice(0, 10);
+  return (
+    <div>
+      {count === 0 && (
+        <div className="mb-6 p-4 rounded-2xl border border-teal-300/30 bg-teal-300/5 text-sm text-white/80 flex flex-wrap items-center justify-between gap-3">
+          <span>The site shows 3 starter articles until you add your own. Load them here to edit or delete them.</span>
+          <button
+            onClick={addStarters}
+            disabled={busy}
+            className="px-4 py-2 rounded-full bg-white text-black text-xs font-semibold disabled:opacity-50"
+          >
+            {busy ? 'Adding...' : 'Add starter articles'}
+          </button>
+          {error && <p className="w-full text-red-400 text-xs">{error}</p>}
+        </div>
+      )}
+      <CollectionPanel<InsightDoc>
+        key={version}
+        name="insights"
+        title="Insights"
+        makeBlank={() => ({ title: '', summary: '', body: '', tags: [], date: today, order: 0 })}
+        renderForm={(draft, setDraft) => (
+          <>
+            <Field label="Title">
+              <TextInput value={draft.title} onChange={(v) => setDraft((p) => ({ ...p, title: v }))} placeholder="e.g. How I automate RFQ tracking" />
+            </Field>
+            <Field label="Short summary">
+              <TextAreaInput value={draft.summary} onChange={(v) => setDraft((p) => ({ ...p, summary: v }))} rows={2} />
+            </Field>
+            <Field label="Date">
+              <TextInput value={draft.date} onChange={(v) => setDraft((p) => ({ ...p, date: v }))} placeholder="YYYY-MM-DD" />
+            </Field>
+            <Field label="Article">
+              <TextAreaInput value={draft.body} onChange={(v) => setDraft((p) => ({ ...p, body: v }))} rows={18} />
+            </Field>
+            <p className="-mt-2 mb-4 text-white/35 text-xs">
+              Write normally. Optional formatting: start a line with ## for a heading, - for a bullet, wrap words in **two stars** for bold.
+            </p>
+            <Field label="Tags">
+              <StringListField values={draft.tags ?? []} onChange={(v) => setDraft((p) => ({ ...p, tags: v }))} placeholder="e.g. Power BI" />
+            </Field>
+            <Field label="Cover image">
+              <CoverInput value={draft.cover} onChange={(v) => setDraft((p) => ({ ...p, cover: v }))} />
+            </Field>
+          </>
+        )}
+        renderSummary={(item) => (
+          <div>
+            <p className="font-semibold text-white">{item.title}</p>
+            <p className="text-xs text-white/45 line-clamp-2">{item.summary}</p>
+            <p className="text-xs text-white/35 mt-1">
+              {item.date}
+              {item.tags?.length ? ` · ${item.tags.join(', ')}` : ''}
+            </p>
+          </div>
+        )}
+      />
+    </div>
+  );
+};

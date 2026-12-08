@@ -19,6 +19,7 @@ export const COLLECTIONS = {
   education: 'education',
   certifications: 'certifications',
   activities: 'activities',
+  insights: 'insights',
 } as const;
 
 export type CollectionName = keyof typeof COLLECTIONS;

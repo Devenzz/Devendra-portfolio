@@ -7,6 +7,7 @@ const ALLOWED: Record<string, string[]> = {
   education: ['logo', 'image'],
   certifications: ['logo', 'image'],
   activities: ['image'],
+  insights: ['cover'],
   postImages: ['data'],
   site: ['photo'],
 };

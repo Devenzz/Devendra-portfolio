@@ -79,3 +79,14 @@ export interface CertificationDoc {
   image?: string; // photo/scan of the actual certificate as a data URL; '' or missing shows a placeholder
   order: number;
 }
+
+export interface InsightDoc {
+  id?: string;
+  title: string;
+  summary: string; // one or two lines shown on the card and in search results
+  body: string; // the article, in Markdown (## headings, - lists, **bold**, [links](https://...))
+  tags: string[];
+  date: string; // e.g. '2026-12-08'
+  cover?: string; // cover image as a data URL; '' or missing shows a gradient
+  order: number;
+}

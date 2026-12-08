@@ -6,7 +6,7 @@ import { auth } from '@/lib/firebase';
 import LoginForm from './LoginForm';
 import OverviewPanel from './OverviewPanel';
 import CornerPanel from './CornerPanel';
-import { SkillsPanel, ProjectsPanel, ExperiencePanel, EducationPanel, CertificationsPanel, ActivitiesPanel } from './panels';
+import { SkillsPanel, ProjectsPanel, ExperiencePanel, EducationPanel, CertificationsPanel, ActivitiesPanel, InsightsPanel } from './panels';
 
 const tabs = [
   { key: 'overview', label: 'Overview' },
@@ -16,6 +16,7 @@ const tabs = [
   { key: 'education', label: 'Education' },
   { key: 'certifications', label: 'Certifications' },
   { key: 'activities', label: 'Activities' },
+  { key: 'insights', label: 'Insights' },
   { key: 'corner', label: 'My Corner' },
 ] as const;
 
@@ -84,6 +85,7 @@ const AdminApp: React.FC = () => {
         {tab === 'education' && <EducationPanel />}
         {tab === 'certifications' && <CertificationsPanel />}
         {tab === 'activities' && <ActivitiesPanel />}
+        {tab === 'insights' && <InsightsPanel />}
         {tab === 'corner' && <CornerPanel />}
       </main>
     </div>

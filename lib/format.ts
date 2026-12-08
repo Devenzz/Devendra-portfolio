@@ -9,7 +9,7 @@ export const toExternalUrl = (url?: string) => {
   return /^(https?:|mailto:|tel:)/i.test(u) ? u : `https://${u}`;
 };
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://devendra-gangurde.vercel.app';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://devenzportfolio.vercel.app';
 export const RESUME_URL = '/Devendra_Gangurde_Resume.pdf';
 export const OWNER = { first: 'Devendra', last: 'Gangurde', full: 'Devendra Gangurde', initials: 'DG' };
 
@@ -27,8 +27,11 @@ export const CONTACT = {
   githubHandle: 'Devenzz',
   whatsapp: 'https://wa.me/918975159127',
   location: 'Pune · Remote / On-site', // fallback when no experience has a location
-  // Contact form: create a free form at formspree.io and set NEXT_PUBLIC_FORMSPREE_ID. Without it the form opens the visitor's email app.
+  // Contact form: messages are emailed through FormSubmit (free, no account). The very first message
+  // sends an "Activate" email to the address above; click it once and every later message arrives.
+  // Setting NEXT_PUBLIC_FORMSPREE_ID switches to Formspree instead.
   formspree: process.env.NEXT_PUBLIC_FORMSPREE_ID ? `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_ID}` : '',
+  formsubmit: 'https://formsubmit.co/ajax/devgangurdevvvv@gmail.com',
 };
 
 /** Location shown on the site: the top (first) experience's city, else the fallback above. */

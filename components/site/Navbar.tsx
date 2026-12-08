@@ -15,6 +15,7 @@ export const NAV = [
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'certifications', label: 'Certifications' },
+  { id: 'insights', label: 'Insights' },
 ];
 
 export default function Navbar({ phrases, onPalette }: { phrases: string[]; onPalette: () => void }) {

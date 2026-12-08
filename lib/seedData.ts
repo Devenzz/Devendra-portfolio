@@ -1,4 +1,4 @@
-import { SkillDoc, ProjectDoc, ExperienceDoc, EducationDoc, CertificationDoc, ActivityDoc } from './types';
+import { SkillDoc, ProjectDoc, ExperienceDoc, EducationDoc, CertificationDoc, ActivityDoc, InsightDoc } from './types';
 
 // Sourced from Devendra's resume (2026). Used two ways:
 //  1. Shown on the public site until Firebase has content (or if it can't be reached).
@@ -181,5 +181,103 @@ export const seedCertifications: (CertificationDoc & { id: string })[] = [
     issuer: 'Nasscom IT',
     iconName: 'FaAward',
     order: 20,
+  },
+];
+
+// Starter articles for the Insights section. Shown until the first article is saved in the admin,
+// and loadable into Firestore from the admin's Insights tab so they can be edited or deleted.
+export const seedInsights: (InsightDoc & { id: string })[] = [
+  {
+    id: 'automate-manual-work-with-ai',
+    title: 'How I find manual work worth automating with AI',
+    summary: 'A simple way to spot the repetitive tasks in a business that AI and a little Python can take over, and the ones it should not.',
+    tags: ['AI Automation', 'Process', 'Python'],
+    date: '2026-12-08',
+    order: 10,
+    body: `Most of the time saved by automation does not come from big projects. It comes from small, boring tasks that people repeat every day without noticing how long they take.
+
+## Start by watching the work, not the tools
+
+Before writing any code I sit with the people doing the task and ask three questions:
+
+- **How often** does this happen? Daily tasks win over monthly ones.
+- **How much of it is copy, paste and check?** That part can usually go.
+- **What happens when it is wrong?** If a mistake is costly, keep a person in the loop.
+
+## A quick scoring rule
+
+I give each task a rough score: *times per week x minutes per run x number of people doing it*. The highest scores go first. A 10 minute task done by five people every day is worth more than a complex report run once a month.
+
+## Where AI helps, and where plain code is enough
+
+Plenty of automation needs no AI at all. Moving data between sheets, cleaning dates or sending a reminder is plain Python or a scheduled script. AI earns its place when the input is messy: free text in emails, scanned documents, or questions people ask in their own words.
+
+## Keep it boring and reliable
+
+The goal is a workflow nobody has to think about. That means clear logs, a simple way to switch it off, and a person who still reviews anything that goes to a customer.
+
+Small wins add up. Automating five 10 minute tasks gives a team back hours every week, and builds the trust needed for bigger projects.`,
+  },
+  {
+    id: 'nl2sql-ask-data-in-plain-english',
+    title: 'NL2SQL: letting people ask their data questions in plain English',
+    summary: 'What I learned building a system that turns everyday questions into SQL with an LLM, and the guard rails that make it safe to use.',
+    tags: ['GenAI', 'SQL', 'LLM'],
+    date: '2026-12-01',
+    order: 20,
+    body: `Most people who need numbers from a database do not write SQL. They send a message to someone who does, and wait. NL2SQL removes that wait: you type a question, and the system writes and runs the query for you.
+
+## How it works
+
+1. The user asks a question, like *"Which products sold the most last month?"*
+2. The app sends the question to an LLM together with the **table structure**, never the data itself.
+3. The model returns a SQL query.
+4. The query is checked, run on the database, and the result comes back as a table.
+
+My version uses Python, FastAPI, SQLite and a LLaMA model through Groq.
+
+## The guard rails matter more than the prompt
+
+- **Read only.** Anything that is not a \`SELECT\` is rejected before it reaches the database.
+- **Schema in the prompt.** Giving the model exact table and column names stops it inventing them.
+- **Clear errors.** If the query fails, the user sees a plain message instead of a stack trace.
+- **Keys in environment variables,** never in the code.
+
+## What surprised me
+
+The hard part was not getting SQL out of the model. It was handling vague questions. "Best customers" can mean most orders or most revenue, so the system works better when it states the assumption it made next to the answer.
+
+NL2SQL will not replace analysts, but it lets them spend time on questions that need thinking instead of routine lookups.`,
+  },
+  {
+    id: 'dashboards-management-actually-uses',
+    title: 'Building dashboards that management actually uses',
+    summary: 'Lessons from building Power BI and Zoho Analytics dashboards for a manufacturing business: fewer charts, clearer decisions.',
+    tags: ['Power BI', 'Business Analysis', 'Dashboards'],
+    date: '2026-11-24',
+    order: 30,
+    body: `A dashboard is only useful if someone opens it and makes a decision from it. Many dashboards fail that test because they show everything the data can show, instead of what the reader needs to know.
+
+## Start from the decision
+
+Before building anything I ask: *what will you do differently after looking at this?* The answer decides which three or four numbers go at the top. Everything else is detail for later.
+
+## Planned vs actual beats raw totals
+
+In project and production tracking, a total on its own says little. Showing **planned vs actual**, with the gap highlighted, tells a manager straight away where to look.
+
+## Keep the design quiet
+
+- One message per chart.
+- Colour only for what needs attention, like delays or targets missed.
+- The same filters, in the same place, on every page.
+
+## Make the data trustworthy first
+
+Most dashboard problems are data problems. Cleaning the source, fixing duplicates and agreeing on one definition for each number (what counts as "on time"?) matters more than any visual.
+
+## Review it with the people who use it
+
+A dashboard is never finished on day one. A short review after the first week usually removes half the charts and adds the one number everybody was actually asking for.`,
   },
 ];
