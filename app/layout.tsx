@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     'Devendra Gangurde RGK Group', 'Devendra Gangurde Nashik', 'AI process automation', 'NL2SQL', 'Devenzz',
   ],
   alternates: { canonical: '/' },
-  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'BhqZmXhWfMvs7S6QfPHiu5gdq-dhD2ma8eAbqQ9OVBo' },
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
   manifest: '/manifest.webmanifest',
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon.png' }], apple: '/icon.png' },
