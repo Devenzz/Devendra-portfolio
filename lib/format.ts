@@ -33,7 +33,7 @@ export const CONTACT = {
   formspree: process.env.NEXT_PUBLIC_FORMSPREE_ID ? `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_ID}` : '',
   formsubmit: 'https://formsubmit.co/ajax/devgangurdevvvv@gmail.com',
   // Web3Forms access key (web3forms.com, free). It is meant to be public, so it can live here.
-  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '',
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '62286478-b1e3-407d-a06f-390bc0f65218',
 };
 
 /** Location shown on the site: the top (first) experience's city, else the fallback above. */
